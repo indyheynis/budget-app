@@ -17,6 +17,12 @@ export function MonthHistoryChart() {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+        <defs>
+          <linearGradient id="histSpent" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f472b6" />
+            <stop offset="100%" stopColor="#a855f7" />
+          </linearGradient>
+        </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
         <XAxis
           dataKey="maand"
@@ -44,7 +50,7 @@ export function MonthHistoryChart() {
           wrapperStyle={{ color: '#94a3b8', fontSize: 12 }}
         />
         <Bar dataKey="budget" fill="#334155" radius={[4, 4, 0, 0]} maxBarSize={32} />
-        <Bar dataKey="uitgegeven" fill="#6366f1" radius={[4, 4, 0, 0]} maxBarSize={32} />
+        <Bar dataKey="uitgegeven" fill="url(#histSpent)" radius={[4, 4, 0, 0]} maxBarSize={32} />
       </BarChart>
     </ResponsiveContainer>
   )

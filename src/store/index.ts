@@ -18,7 +18,9 @@ interface BudgetState {
   editingEntryId: string | null
 
   setSalary: (amount: number, effectiveFrom: string) => void
+  removeSalaryVersion: (effectiveFrom: string) => void
   setSavingsGoal: (amount: number, effectiveFrom: string) => void
+  removeSavingsGoalVersion: (effectiveFrom: string) => void
 
   addFixedExpense: (name: string, category: ExpenseCategory, amount: number, effectiveFrom: string) => void
   updateFixedExpenseAmount: (id: string, amount: number, effectiveFrom: string) => void
@@ -64,11 +66,31 @@ export const useBudgetStore = create<BudgetState>()(
           },
         })),
 
+      removeSalaryVersion: (effectiveFrom) =>
+        set((s) => ({
+          settings: {
+            ...s.settings,
+            salaryVersions: s.settings.salaryVersions.filter(
+              (v) => v.effectiveFrom !== effectiveFrom,
+            ),
+          },
+        })),
+
       setSavingsGoal: (amount, effectiveFrom) =>
         set((s) => ({
           settings: {
             ...s.settings,
             savingsGoalVersions: upsertVersion(s.settings.savingsGoalVersions, { effectiveFrom, amount }),
+          },
+        })),
+
+      removeSavingsGoalVersion: (effectiveFrom) =>
+        set((s) => ({
+          settings: {
+            ...s.settings,
+            savingsGoalVersions: s.settings.savingsGoalVersions.filter(
+              (v) => v.effectiveFrom !== effectiveFrom,
+            ),
           },
         })),
 

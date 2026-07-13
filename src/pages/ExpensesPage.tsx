@@ -33,30 +33,30 @@ export function ExpensesPage() {
 
   return (
     <div className="px-4 pt-12 pb-4 flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="animate-fade-slide-up flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[#f1f5f9]">Uitgaves</h1>
           {filtered.length > 0 && (
-            <p className="text-sm text-[#94a3b8]">{formatEuroShort(total)} totaal</p>
+            <p className="text-sm text-[#f43f5e]">{formatEuroShort(total)} totaal</p>
           )}
         </div>
         <button
           onClick={openAddExpense}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6366f1] active:opacity-80"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#fb7185] to-[#f43f5e] transition-transform active:scale-90"
         >
           <Plus size={20} className="text-white" />
         </button>
       </div>
 
-      <div className="flex gap-2">
+      <div className="animate-fade-slide-up flex gap-2" style={{ '--stagger': 1 } as React.CSSProperties}>
         {FILTERS.map(({ value, label }) => (
           <button
             key={value}
             onClick={() => setFilter(value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
               filter === value
-                ? 'bg-[#6366f1] text-white'
-                : 'bg-[#1e293b] text-[#94a3b8]'
+                ? 'scale-105 bg-[#f43f5e] text-white shadow-md shadow-[#f43f5e]/30'
+                : 'bg-[#1e293b] text-[#94a3b8] active:scale-95'
             }`}
           >
             {label}
@@ -64,7 +64,7 @@ export function ExpensesPage() {
         ))}
       </div>
 
-      <ExpenseList entries={filtered} />
+      <ExpenseList key={filter} entries={filtered} />
       <AddExpenseModal />
     </div>
   )

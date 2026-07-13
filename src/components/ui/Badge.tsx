@@ -11,8 +11,8 @@ export function Badge({ category, size = 'sm' }: BadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-full font-medium ${size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'}`}
-      style={{ backgroundColor: `${color}22`, color }}
+      className={`inline-flex items-center rounded-full font-semibold ${size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'}`}
+      style={{ backgroundColor: `${color}2e`, color, boxShadow: `inset 0 0 0 1px ${color}55` }}
     >
       {label}
     </span>

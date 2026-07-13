@@ -18,10 +18,12 @@ export function CategoryPicker({ value, onChange }: CategoryPickerProps) {
             key={cat}
             type="button"
             onClick={() => onChange(cat)}
-            className="rounded-full px-3 py-1.5 text-sm font-medium transition-all"
+            className={`rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
+              selected ? 'scale-110 shadow-md' : 'active:scale-95'
+            }`}
             style={
               selected
-                ? { backgroundColor: color, color: '#fff' }
+                ? { backgroundColor: color, color: '#fff', boxShadow: `0 4px 12px ${color}55` }
                 : { backgroundColor: `${color}22`, color }
             }
           >
